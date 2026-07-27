@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Do It Now ! — 便利じゃない、意味のあるタスク</title>
+<meta name="description" content="持てるのは3つまで。36時間で消える。やらなければツケに落ちる。励まさないタスクアプリ。" />
+<!-- OGP（SNS 投稿はしないが、リンク共有時のカード用に最小限） -->
+<meta property="og:title" content="Do It Now !" />
+<meta property="og:description" content="持てるのは3つまで。36時間で消える。励まさないタスクアプリ。" />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --bg: #0A0A0B;
+    --ink: #EDEAE3;
+    --ink-2: #9A948A;
+    --ink-3: #3F4248;
+    --line: #161618;
+    --card: #101012;
+    --red: #E5484D;
+    --amber: #E8A13A;
+    --cool: #6EA8C7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Zen Kaku Gothic New", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.18em; color: var(--ink-2); font-size: 12px; }
+
+  /* lang toggle */
+  .langbar { display: flex; justify-content: flex-end; padding-top: 20px; gap: 4px; }
+  .langbar button {
+    background: none; border: 1px solid var(--ink-3); color: var(--ink-2);
+    font: inherit; font-size: 12px; letter-spacing: 0.1em; padding: 4px 12px;
+    cursor: pointer; border-radius: 2px;
+  }
+  .langbar button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+
+  /* hero */
+  header { padding: 48px 0 20px; }
+  .brand { font-size: clamp(34px, 8vw, 56px); font-weight: 800; letter-spacing: -0.01em; }
+  .tagline { color: var(--ink-2); font-size: clamp(15px, 3.4vw, 19px); margin-top: 14px; max-width: 32em; }
+
+  /* shots */
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 34px 0 8px; scroll-snap-type: x mandatory; }
+  .shots img {
+    width: 220px; height: auto; flex: 0 0 auto; border-radius: 20px;
+    border: 1px solid var(--line); scroll-snap-align: center; background: var(--card);
+  }
+
+  /* features */
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  .feat-head { margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .cell { background: var(--card); padding: 22px 20px; }
+  .cell .k { font-size: 22px; font-weight: 800; }
+  .cell .k.red { color: var(--red); }
+  .cell .k.amber { color: var(--amber); }
+  .cell h3 { font-size: 15px; margin: 8px 0 6px; font-weight: 700; }
+  .cell p { color: var(--ink-2); font-size: 14px; }
+
+  /* cta */
+  .cta { text-align: center; padding: 44px 0 30px; }
+  .btn {
+    display: inline-block; text-decoration: none; color: var(--bg); background: var(--ink);
+    font-weight: 700; font-size: 16px; padding: 14px 30px; border-radius: 999px;
+  }
+  .btn small { display: block; font-weight: 500; font-size: 11px; opacity: 0.6; letter-spacing: 0.04em; }
+  .cta .note { color: var(--ink-3); font-size: 12px; margin-top: 16px; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 28px 0 60px; color: var(--ink-3); font-size: 12px; }
+  footer a { color: var(--ink-2); }
+  footer .row { margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar" role="group" aria-label="language">
+    <button id="btn-ja" aria-pressed="true" onclick="setLang('ja')">日本語</button>
+    <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+  </div>
+
+  <header>
+    <p class="mono">&gt;&gt; DO IT NOW</p>
+    <h1 class="brand">Do It Now<span style="color:var(--red)"> !</span></h1>
+    <p class="tagline" data-lang="ja">便利じゃない、意味のあるタスク。持てるのは3つまで。36時間で消える。やらなければ、ツケに落ちる。</p>
+    <p class="tagline" data-lang="en" style="display:none">Not convenient. Meaningful. Hold three tasks. Each expires in 36 hours. Miss one, and it falls to debt.</p>
+  </header>
+
+  <div class="shots">
+    <img class="shot" data-shot="1" alt="Do It Now — screen 1" />
+    <img class="shot" data-shot="2" alt="Do It Now — screen 2" />
+    <img class="shot" data-shot="3" alt="Do It Now — screen 3" />
+  </div>
+
+  <section>
+    <div class="feat-head">
+      <p class="mono">&gt;&gt; <span data-lang="ja">4つのルール</span><span data-lang="en" style="display:none">FOUR RULES</span></p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <div class="k red">3</div>
+        <div data-lang="ja"><h3>3つまで</h3><p>抱えられるのは同時に3つだけ。4つ目は置けません。多く抱えることを、はじめから許しません。</p></div>
+        <div data-lang="en" style="display:none"><h3>Three, no more</h3><p>You can hold three tasks at once. There is no fourth. It won't let you pile things up.</p></div>
+      </div>
+      <div class="cell">
+        <div class="k red">36<span style="font-size:14px">h</span></div>
+        <div data-lang="ja"><h3>36時間で消える</h3><p>それぞれのタスクは36時間で期限切れに。やれば完了。やらなければ静かに消えます。</p></div>
+        <div data-lang="en" style="display:none"><h3>Gone in 36 hours</h3><p>Every task expires 36 hours after you add it. Finish it, and it's done. Ignore it, and it quietly disappears.</p></div>
+      </div>
+      <div class="cell">
+        <div class="k amber">✕</div>
+        <div data-lang="ja"><h3>ツケは、件数だけ</h3><p>落としたタスクの中身は表示しません。残るのは「何件ツケがあるか」という事実だけ。取り戻すには、相応の代償が要ります。</p></div>
+        <div data-lang="en" style="display:none"><h3>Debt is a count</h3><p>What you dropped is never shown. All that remains is how many debts you carry. Getting one back has a price.</p></div>
+      </div>
+      <div class="cell">
+        <div class="k">—</div>
+        <div data-lang="ja"><h3>演出しない</h3><p>派手なアニメも、達成バッジの連打も、褒め言葉もありません。事実を置くだけ。責任は、あなたに返します。</p></div>
+        <div data-lang="en" style="display:none"><h3>No theatrics</h3><p>No flashy animations. No streak badges. No praise. It states the fact, and returns the responsibility to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="https://apps.apple.com/app/id6790442884">
+      <span data-lang="ja">App Store で見る</span><span data-lang="en" style="display:none">View on the App Store</span>
+      <small>iPhone / iPad · <span data-lang="ja">無料（広告あり）</span><span data-lang="en" style="display:none">Free (with ads)</span></small>
+    </a>
+    <p class="note" data-lang="ja">先延ばしを叱るのではなく、先延ばしに「期限」という重力を与えるアプリです。</p>
+    <p class="note" data-lang="en" style="display:none">It won't scold your procrastination. It gives your procrastination a deadline.</p>
+  </div>
+
+  <footer>
+    <p class="mono">&gt;&gt; <span data-lang="ja">そのほか</span><span data-lang="en" style="display:none">MORE</span></p>
+    <div class="row" data-lang="ja">・データはすべて端末内に保存されます（アカウント登録・クラウド同期なし）</div>
+    <div class="row" data-lang="en" style="display:none">· All data stays on your device — no account, no cloud sync.</div>
+    <div class="row">
+      <a href="https://akagamisora.github.io/doitnow-privacy/"><span data-lang="ja">プライバシーポリシー</span><span data-lang="en" style="display:none">Privacy Policy</span></a>
+    </div>
+    <div class="row" style="margin-top:14px;color:var(--ink-3)">© 2026 Akagamisora</div>
+  </footer>
+
+</div>
+
+<script>
+  // スクショ素材（デプロイ版）。同ディレクトリの img/ に ja/en × 3 枚を同梱。
+  var SRC = {
+    ja: ["img/ja-01.png", "img/ja-02.png", "img/ja-03.png"],
+    en: ["img/en-01.png", "img/en-02.png", "img/en-03.png"]
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(function (el) {
+      el.style.display = (el.getAttribute('data-lang') === lang) ? '' : 'none';
+    });
+    document.getElementById('btn-ja').setAttribute('aria-pressed', lang === 'ja');
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+    var shots = document.querySelectorAll('.shot');
+    for (var i = 0; i < shots.length; i++) shots[i].src = SRC[lang][i];
+  }
+
+  // 初期言語: ブラウザが日本語以外なら英語で開く
+  setLang((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+</script>
+</body>
+</html>
